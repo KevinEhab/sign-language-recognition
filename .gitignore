@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+train_test_data.pkl
+models/*.pkl
+*.mp4
+.DS_Store
