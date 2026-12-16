@@ -4,6 +4,16 @@ Real-time hand-sign recognition using MediaPipe hand landmarks and classical mac
 
 The project converts each hand image/frame into 21 hand landmarks (42 x/y features), normalizes them relative to the wrist landmark, and trains classifiers to recognize letters and numbers.
 
+![Sign Language Recognition cover](images/01_cover.png)
+
+## Preview
+
+![Model comparison](images/02_model_comparison.png)
+
+![Confusion matrix](images/03_confusion_matrix.png)
+
+![Dataset and landmarks](images/04_dataset_and_landmarks.png)
+
 ## Dataset
 
 `data/dataset.csv` contains 2,641 samples with 42 landmark features (`x1, y1, ..., x21, y21`) and one `label` column.
@@ -17,6 +27,16 @@ Labels cover 36 classes: digits `0-9` and letters `A-Z`.
 - Support Vector Machine (SVM) with scaling and grid-search tuning
 
 The real-time camera demo uses the trained SVM pipeline.
+
+## Results
+
+Evaluated on a stratified 80/20 train/test split (529 test samples):
+
+| Model | Test accuracy |
+|---|---:|
+| SVM (RBF, grid-search tuned) | **97.35%** |
+| Random Forest | 92.82% |
+| KNN | 85.44% |
 
 ## Project structure
 
